@@ -38,9 +38,9 @@ pipeline {
 
         stage('Send Email Notification') {
             steps {
-               emailtext (
+               emailext  (
                 subject: 'Deployment Successful', 
-                body: "The NestJS application has been successfully deployed and is running on port ${PORT}. http://43.205.140.222:8080/", 
+                body: "The NestJS application has been successfully deployed and is running on port ${PORT}. http://43.205.140.222:${PORT}/", 
                 to: "${EMAIL}"   
                ) 
             }
