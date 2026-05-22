@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        CONAINER_NAME = "nest-app"    
+        CONTAINER_NAME = "nest-app"    
         IMAGE_NAME = "nest-image"
         EMAIL = "dk6589010@gmail.com"
         PORT = "3000"
@@ -17,21 +17,21 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-               sh "docker build -t ${IMAGE_NAME}"
+               sh "docker build -t ${IMAGE_NAME} ."
             }
         }
 
         stage('Stop & Remove Previous Container') {
             steps {
-                sh "docker stop ${CONAINER_NAME} || true"
-                sh "docker rm ${CONAINER_NAME} || true"
+                sh "docker stop ${CONTAINER_NAME} || true"
+                sh "docker rm ${CONTAINER_NAME} || true"
             }
         }
 
         stage('Docker COntainer Run') {
             steps {
                 sh '''
-                docker run -d -p ${PORT}:${PORT} --name ${CONAINER_NAME} ${IMAGE_NAME} 
+                docker run -d -p ${PORT}:${PORT} --name ${CONTAINER_NAME} ${IMAGE_NAME} 
                 ''' 
             }
         }  
